@@ -65,6 +65,8 @@ Para que o Python consiga controlar o Arduino, você precisa gravar o firmware *
 4. Clique em **Carregar** (Upload).
 5. Após o carregamento, você pode fechar a Arduino IDE.
 
+> 💡 O firmware fica salvo permanentemente na memória do Arduino. **Esse passo só precisa ser feito uma vez** — nas próximas vezes, basta conectar o Arduino via USB e executar o script Python normalmente.
+
 ### 2. Configurando o Ambiente Python
 É recomendado usar **Python 3.9** ou superior.
 Recomenda-se criar um ambiente virtual (venv) para instalar as dependências.
@@ -78,7 +80,7 @@ pip install -r requirements.txt
 Boa notícia: **Você não precisa configurar a porta manualmente!**
 O sistema foi atualizado para detectar automaticamente a porta USB onde o seu Arduino está conectado (seja `'COM3'`, `'COM4'`, ou no Linux/Mac).
 
-*Caso você tenha vários dispositivos conectados e ele escolha o errado, você pode fixar a porta no arquivo `config.py`.*
+*Caso você tenha vários dispositivos conectados e ele escolha o errado, ou queira fixar sempre o mesmo Arduino, edite a linha `ARDUINO_PORT = auto_detect_arduino_port()` no arquivo `config.py` e substitua por uma porta fixa, ex: `ARDUINO_PORT = 'COM3'`.*
 
 ## ▶️ Como Executar
 
