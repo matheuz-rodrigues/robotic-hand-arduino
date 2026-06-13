@@ -84,11 +84,36 @@ O sistema foi atualizado para detectar automaticamente a porta USB onde o seu Ar
 
 A forma principal de execução é através do `main_v2.py`, que contém a lógica mais atualizada, organizada em classes e com interface gráfica aprimorada.
 
-Execute no terminal (a partir da raiz do projeto):
-```bash
-python main_v2.py
-```
-*(Para fechar a aplicação, selecione a janela da câmera e pressione a tecla `Q`. Para alternar tela cheia, pressione `F`)*
+### Passo a passo
+
+1. **Conecte o Arduino** ao computador via USB (com o firmware *StandardFirmata* já gravado, conforme a seção de instalação).
+2. **Ligue a alimentação externa** dos servomotores (não dependa do 5V do Arduino).
+3. **Ative o ambiente virtual** (se estiver usando um):
+   ```bash
+   # Windows
+   venv\Scripts\activate
+
+   # Linux/Mac
+   source venv/bin/activate
+   ```
+4. **Abra um terminal na raiz do projeto** (pasta onde está o `main_v2.py`) e execute:
+   ```bash
+   python main_v2.py
+   ```
+5. Aguarde a mensagem `[*] Porta do Arduino selecionada: COMx` no terminal e a abertura da janela `Mao Robotica PRO V2` com a imagem da webcam.
+6. **Posicione sua mão** na frente da câmera. Os pontos da mão (landmarks) e a porcentagem de flexão de cada dedo aparecerão na tela, e a mão robótica deve replicar o movimento em tempo real.
+
+### Controles da janela
+| Tecla | Ação |
+|---|---|
+| `Q` | Fecha a aplicação e libera a câmera/servos |
+| `F` | Alterna entre janela normal e tela cheia |
+
+### Solução de problemas comuns
+*   **`ERRO DE CONEXÃO ARDUINO`**: verifique se o Arduino está conectado, se o firmware *StandardFirmata* foi gravado corretamente e se nenhuma outra aplicação (incluindo a Arduino IDE ou outro script Python) está usando a porta serial.
+*   **Porta serial incorreta**: se houver vários dispositivos USB conectados, defina manualmente `ARDUINO_PORT` em `config.py` (ex: `ARDUINO_PORT = 'COM5'`).
+*   **Câmera não abre / janela preta**: troque o valor de `CAMERA_INDEX` em `config.py` (ex: de `0` para `1`) caso você tenha mais de uma webcam.
+*   **Dedos tremendo (jitter)**: ajuste `SMOOTHING_FACTOR`, `DEADBAND_DEGREES` e `MEDIAN_FILTER_SIZE` em `config.py` para suavizar mais o movimento.
 
 ### Animações (`animations/`)
 Animações pré-programadas para demonstração. Execute a partir da raiz do projeto:
