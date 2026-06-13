@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+.venv/
+.idea/
+.vscode/
+
+# Ignore media files or testing stuff if they exist
+*.mp4
+*.avi
+*.mkv
